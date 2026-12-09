@@ -17,6 +17,7 @@ def test_http_protocol_only_exposes_read_tools():
         "MCP-Protocol-Version": "2025-03-26",
     }
     with TestClient(build_http_app(TOKEN), base_url=f"http://{HOST}:{PORT}") as client:
+
         def rpc(method, params, request_id):
             response = client.post(
                 "/mcp",
